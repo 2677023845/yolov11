@@ -1,0 +1,44 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 训练输出（日志、曲线、权重检查点）
+runs/
+**/runs/
+
+# 权重与导出模型（体积大，不适合 GitHub）
+*.pt
+*.pth
+*.onnx
+*.engine
+*.mlmodel
+*.mlpackage
+*.torchscript
+*.tflite
+*.pb
+*.h5
+weights/
+
+# 数据集与缓存（数据集在仓库外也请不要拷进来）
+datasets/
+**/labels/*.cache
+*.cache
+
+# 实验追踪
+wandb/
+mlruns/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
