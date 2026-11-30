@@ -21,6 +21,20 @@ python -m pip install -e .
 python train_aerofuse.py --help
 ```
 
+## Dataset
+
+BirdUAV3 is the YOLO-format dataset for this project. Download the permanent Baidu Netdisk share and use extraction code (提取码) `ga5q`.
+
+[BirdUAV3 on Baidu Netdisk](https://pan.baidu.com/s/1CH_Iq-aNzLJ78AwSBTXRRg)
+
+The archive is `BirdUAV3.zip`, about 1.8 GB. The SHA-256 of the zip is `79c6bf407021f295b984152d2ec0672fe9c6fb11d3727d6015316321aac05623`.
+
+After unzip, the folder is `BirdUAV3/` with `data.yaml`, `images/{train,val,test}` and `labels/{train,val,test}`. Splits are train 15474, val 3335 and test 3219 images (YOLO txt labels, one per image). Classes are 0 drone, 1 bird, 2 airplane and 3 helicopter.
+
+`data.yaml` uses `path: .` and the relative train/val/test image dirs, so it can be passed to `train_aerofuse.py` as `--data /path/to/BirdUAV3/data.yaml`.
+
+The dataset README notes it is fused from UB-SOD, FBD-SV-2024, and the visible split of the Svanstrom drone-detection set (Video_V). Svanstrom frames are named `svan_*` and keep that dataset's video-level train/val/test split.
+
 ## Training
 
 Supply a YOLO-format dataset YAML and the initialization file used by your experiment.
