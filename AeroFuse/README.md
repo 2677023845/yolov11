@@ -1,6 +1,8 @@
 # AeroFuse
 
-AeroFuse is a multiscale detector for small aerial objects. Its detection pyramid combines GDD, residual MSDA and SAFFHead at strides 4, 8 and 16. The training code includes the size-relative regression loss.
+AeroFuse is a multiscale detector for small aerial objects. At strides 4, 8 and 16, residual MSDA applies eight attention heads with dilation rates 1, 2, 3 and 4 to the concatenated features before C3k2. GDD connects adjacent levels in the bottom-up path. SAFFHead uses grouped deformable sampling and learns a fusion weight per source and location. The training code includes the size-relative regression loss.
+
+The archive contains source code and the public model definition. Benchmark accuracy for this configuration requires a new evaluation.
 
 ## Download the source
 
